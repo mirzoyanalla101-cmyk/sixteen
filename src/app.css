@@ -1,0 +1,94 @@
+/* Temperament (DESIGN.md): a Braun-style desk unit. Warm grey housing, ink,
+   one orange button. Colour is spent on the eight tracks and nowhere else. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#dcd8cf, #171614);
+  --unit: light-dark(#f2efe8, #24221f);
+  --ink: light-dark(#1f1d1a, #ece8df);
+  --mute: light-dark(#6d6860, #9d978c);
+  --cell: light-dark(#e3dfd6, #302d29);
+  --cell2: light-dark(#d8d3c8, #3a3631);
+  --line: light-dark(#cfc9bd, #3d3934);
+  --knob: light-dark(#fbfaf6, #34312c);
+  --accent: #e8590c;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 Archivo, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+.unit {
+  max-width: 1240px;
+  margin: clamp(8px, 3vw, 32px) auto;
+  background: var(--unit);
+  border-radius: 22px;
+  padding: clamp(12px, 2.4vw, 28px);
+  box-shadow: 0 1px 0 #fff4 inset, 0 18px 40px -24px #0006;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--knob);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+button:hover { background: var(--cell); }
+button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 18px; }
+.brand { font-weight: 800; font-size: 22px; letter-spacing: 0.02em; }
+.brand small { display: block; font-weight: 400; font-size: 13px; color: var(--mute); letter-spacing: 0; }
+#play {
+  width: 68px; height: 68px; border-radius: 50%; border: 0;
+  background: var(--accent); color: #fff; font-weight: 600;
+  box-shadow: 0 3px 0 #a33d06;
+}
+#play:active { transform: translateY(2px); box-shadow: 0 1px 0 #a33d06; }
+#play.on { background: #1f1d1a; }
+#rec { border-radius: 22px; }
+#rec span { color: var(--mute); }
+#rec[aria-pressed='true'] { background: var(--ink); color: var(--unit); }
+#rec[aria-pressed='true'] span { color: var(--accent); }
+.group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.kits button { min-height: 36px; padding: 0 11px; }
+.kits button[aria-pressed='true'] { background: var(--ink); color: var(--unit); }
+.meter { width: 90px; height: 8px; background: var(--cell); border-radius: 4px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: #5a9e6f; }
+.meter i.hot { background: var(--accent); }
+
+.bottom { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+#msg { min-height: 22px; color: var(--mute); margin-top: 12px; }
+#msg.warn { color: var(--accent); font-weight: 600; }
+.banner {
+  background: var(--ink); color: var(--unit); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+  display: flex; justify-content: space-between; gap: 12px; align-items: center;
+}
+.banner button { background: transparent; color: inherit; border-color: #fff5; }
+.keys { font-size: 13px; color: var(--mute); margin-top: 6px; }
+kbd { font: 12px Archivo, system-ui; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; background: var(--knob); }
+details { margin-top: 16px; color: var(--mute); font-size: 14px; }
+summary { cursor: pointer; min-height: 32px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 16px; margin: 8px 0; }
+dl div { display: contents; }
+dd { margin: 0; color: var(--ink); }
+.clock { margin: 6px 0 4px; }
+
+@media (max-width: 760px) {
+  .top { gap: 12px; }
+  .brand small, .keys { display: none; }
+}
+/* Reduced motion keeps the playhead (it is information) and drops the rest. */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
