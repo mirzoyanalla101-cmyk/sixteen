@@ -1,0 +1,35 @@
+.patterns {
+  display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center;
+  margin: -4px 0 16px;
+}
+.pat { min-width: 44px; font-weight: 600; }
+.pat[aria-pressed='true'] { background: var(--ink); color: var(--unit); border-color: var(--ink); }
+.pat.empty:not([aria-pressed='true']) { color: var(--mute); border-style: dashed; }
+
+/* The pattern that is sounding right now gets an orange underline (set on
+   <body data-playing> by the playhead loop, so React doesn't render for it). */
+.pat { position: relative; }
+.pat::after {
+  content: ''; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 3px;
+  border-radius: 2px; background: transparent;
+}
+body[data-playing='0'] .pat[data-p='0']::after,
+body[data-playing='1'] .pat[data-p='1']::after,
+body[data-playing='2'] .pat[data-p='2']::after,
+body[data-playing='3'] .pat[data-p='3']::after { background: var(--accent); }
+
+.chain button[aria-pressed='true'] { background: var(--ink); color: var(--unit); }
+.slots { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.slots.off { opacity: 0.5; }
+.slot { min-width: 34px; min-height: 34px; padding: 0 8px; font-weight: 600; }
+.slot:disabled { opacity: 1; cursor: default; }
+.slot.add { font-weight: 400; color: var(--mute); border-style: dashed; }
+
+.echo { margin-left: auto; }
+.echo-lab { font-size: 13px; color: var(--mute); }
+.seg { gap: 0; }
+.seg button { border-radius: 0; min-height: 36px; padding: 0 10px; margin-left: -1px; }
+.seg button:first-child { border-radius: 10px 0 0 10px; }
+.seg button:last-child { border-radius: 0 10px 10px 0; }
+.seg button[aria-checked='true'] { background: var(--ink); color: var(--unit); position: relative; }
+@media (max-width: 760px) { .echo { margin-left: 0; } }
