@@ -1,0 +1,69 @@
+.grid { display: grid; gap: 6px; touch-action: none; user-select: none; }
+.row { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+
+.pad {
+  display: flex; align-items: center; gap: 8px; justify-content: flex-start;
+  min-height: 44px; padding: 0 10px; text-align: left;
+  border-left: 6px solid var(--c);
+}
+.pad b { font-size: 14px; width: 1.1em; text-align: center; color: var(--c); }
+.pad.sel { background: var(--cell); }
+
+.steps { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px; }
+
+/* One square, five readable states:
+   off · on (fill height = velocity) · on + sounding (ring) · hovered · focused */
+.cell {
+  position: relative; aspect-ratio: 1 / 1.1; border-radius: 6px;
+  background: var(--cell); overflow: hidden; cursor: pointer;
+}
+.cell:nth-child(8n + 5), .cell:nth-child(8n + 6), .cell:nth-child(8n + 7), .cell:nth-child(8n + 8) { background: var(--cell2); }
+.cell:nth-child(4n + 5) { margin-left: 5px; aspect-ratio: auto; align-self: stretch; } /* beat groups, same height */
+.cell::before {
+  content: ''; position: absolute; inset: auto 0 0 0;
+  height: calc(var(--f, 0) * 100%); background: var(--c);
+}
+/* Open hat is striped: under protan/deutan it is nearly the same colour as the closed hat. */
+.stripe .cell::before {
+  background: repeating-linear-gradient(135deg, var(--c) 0 4px, color-mix(in srgb, var(--c) 45%, var(--unit)) 4px 7px);
+}
+/* Chance < 100%: paler fill with a dotted top edge. Nudge: a bar on the side it leans to. */
+.cell.maybe::before { opacity: 0.5; border-top: 2px dotted var(--ink); }
+.cell.early { box-shadow: inset 3px 0 0 var(--ink); }
+.cell.late { box-shadow: inset -3px 0 0 var(--ink); }
+.editmode { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: -6px 0 12px; }
+.editmode .hint { font-size: 13px; color: var(--mute); }
+.cell span {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 12px; font-weight: 600; color: var(--tx);
+}
+.cell:hover { outline: 2px solid color-mix(in srgb, var(--c) 55%, transparent); outline-offset: -2px; }
+.cell:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.ctl { display: flex; gap: 6px; align-items: center; }
+.minis { display: flex; flex-direction: column; gap: 4px; }
+.mini { min-height: 26px; padding: 0 8px; font-size: 13px; border-radius: 8px; }
+.pad .nm.s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pad .smp { position: absolute; right: 6px; bottom: 2px; font: 600 10px/1 Archivo, system-ui; color: var(--mute); font-style: normal; }
+.pad { position: relative; }
+.row.drop { outline: 2px dashed var(--c); outline-offset: 3px; border-radius: 10px; }
+.panel { display: none; }
+
+/* Phone: the 32 knobs move into one panel for the selected track; each track
+   wraps its 16 steps onto two lines of 8 so a finger can hit them. */
+@media (max-width: 760px) {
+  .grid { gap: 12px; }
+  .row { grid-template-columns: 42px minmax(0, 1fr); gap: 6px; }
+  .pad { padding: 0 4px; border-left-width: 4px; justify-content: center; min-height: 100%; }
+  .pad .nm, .pad .smp, .row .ctl { display: none; }
+  .panel .minis { flex-direction: row; }
+  .panel .mini { min-height: 40px; }
+  .steps { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+  .cell { aspect-ratio: 1; }
+  .cell:nth-child(4n + 5) { margin-left: 0; aspect-ratio: 1; }
+  .cell:nth-child(8n + 5) { margin-left: 4px; aspect-ratio: auto; }
+  .panel {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    margin-top: 16px; padding: 12px; border-radius: 12px; background: var(--cell);
+  }
+}
